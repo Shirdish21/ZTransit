@@ -1,0 +1,6 @@
+{
+  "name": "ZTransit – Public Transport Assistant",
+  "description": "Real-time public transport assistant for Chennai MTC and Indian transit networks with live bus tracking, journey planning, stop/route search, and an AI travel assistant.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

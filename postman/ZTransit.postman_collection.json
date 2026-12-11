@@ -1,0 +1,228 @@
+{
+  "info": {
+    "name": "ZTransit – Public Transport Assistant API",
+    "_postman_id": "9f8c2b10-4b88-4c1c-9f2b-ztransit0001",
+    "description": "Complete API collection for ZTransit backend endpoints integrating Reclaim City Transit API v1, Chennai MTC GTFS-Realtime (mapsv2), OpenStreetMap Nominatim, and Google Gemini AI Travel Assistant.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "system",
+      "value": "mtc",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "health"]
+        }
+      }
+    },
+    {
+      "name": "2. Discover Transit Systems",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/transit/systems?query=mtc",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "transit", "systems"],
+          "query": [{ "key": "query", "value": "mtc" }]
+        }
+      }
+    },
+    {
+      "name": "3. Bus Stop Search",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/transit/stops/search?system={{system}}&q=Tambaram",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "transit", "stops", "search"],
+          "query": [
+            { "key": "system", "value": "{{system}}" },
+            { "key": "q", "value": "Tambaram" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. Nearby Bus Stops",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/transit/stops/nearby?system={{system}}&lat=13.0827&lon=80.2707",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "transit", "stops", "nearby"],
+          "query": [
+            { "key": "system", "value": "{{system}}" },
+            { "key": "lat", "value": "13.0827" },
+            { "key": "lon", "value": "80.2707" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. Route Search & Details",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/transit/routes/21G?system={{system}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "transit", "routes", "21G"],
+          "query": [{ "key": "system", "value": "{{system}}" }]
+        }
+      }
+    },
+    {
+      "name": "6. Stop Departures & Live Arrivals",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/transit/departures?system={{system}}&stop=Tambaram&window_min=60",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "transit", "departures"],
+          "query": [
+            { "key": "system", "value": "{{system}}" },
+            { "key": "stop", "value": "Tambaram" },
+            { "key": "window_min", "value": "60" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "7. Journey Planning",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/transit/plan?system={{system}}&from=Tambaram&to=Chennai%20Central",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "transit", "plan"],
+          "query": [
+            { "key": "system", "value": "{{system}}" },
+            { "key": "from", "value": "Tambaram" },
+            { "key": "to", "value": "Chennai Central" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "8. Service & Traffic Alerts",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/transit/alerts?system={{system}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "transit", "alerts"],
+          "query": [{ "key": "system", "value": "{{system}}" }]
+        }
+      }
+    },
+    {
+      "name": "9. Live Feed Status (mapsv2)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/live/status",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "live", "status"]
+        }
+      }
+    },
+    {
+      "name": "10. Live Actual GPS Vehicles (mapsv2)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/live/vehicles?system={{system}}&route=21G",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "live", "vehicles"],
+          "query": [
+            { "key": "system", "value": "{{system}}" },
+            { "key": "route", "value": "21G" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "11. Estimated Vehicle Positions (now.json)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/live/estimated?route=21G",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "live", "estimated"],
+          "query": [{ "key": "route", "value": "21G" }]
+        }
+      }
+    },
+    {
+      "name": "12. Live GTFS-RT Trip Updates",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/live/trip-updates?route=21G",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "live", "trip-updates"],
+          "query": [{ "key": "route", "value": "21G" }]
+        }
+      }
+    },
+    {
+      "name": "13. Geocoding (OSM Nominatim)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/geo/search?q=Guindy",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "geo", "search"],
+          "query": [{ "key": "q", "value": "Guindy" }]
+        }
+      }
+    },
+    {
+      "name": "14. AI Travel Assistant (Gemini)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"How can I travel from Tambaram to Chennai Central by bus?\",\n  \"system\": \"mtc\",\n  \"history\": []\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/ai/assistant",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "ai", "assistant"]
+        }
+      }
+    }
+  ]
+}
